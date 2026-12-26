@@ -28,4 +28,10 @@ Dördüncü projeye LM35 sıcaklık sensörü eklenmiştir. Üst satırda saat v
 - LM35 derece başına 10 mV verir. ADC sonucu milivolta çevrildiğinde 1 mV, 0,1 °C'ye karşılık gelir.
 - Sıcaklık her saniye `T:25.3` biçiminde seri porta da yazılır.
 
-Bilgisayar tarafında [4. projedeki uygulama](../04-seri-port-saat/pc) kullanılır. Uygulama yazı ve saat gönderir, gelen sıcaklığı göstermez.
+## Çalıştırma
+
+1. `tiva` klasöründeki projeyi CCS ile derleyip karta yükle.
+2. `pc/SeriPortOdevi.sln` dosyasını SharpDevelop ile aç ve F5 ile çalıştır.
+3. Kartın COM portunu seçip **Bağlan** düğmesine bas, ardından mesaj ya da saat gönder.
+
+Sıcaklık LCD'de görünür, bilgisayar uygulamasında gösterilmez.

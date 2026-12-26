@@ -16,4 +16,4 @@ Bütün elemanlar kartın üzerindedir. LED devresi sadeleştirilerek gösterilm
 
 ## Kod
 
-Bu projede TivaWare fonksiyonları kullanılmaz, Port F yazmaçlarına doğrudan adresleriyle erişilir. Ara renkler ilgili bitlerin birlikte 1 yapılmasıyla elde edilir.
+Bu projede TivaWare fonksiyonları kullanılmaz, Port F registerlarına doğrudan adresleriyle erişilir. Ara renkler ilgili bitlerin birlikte 1 yapılmasıyla elde edilir.
