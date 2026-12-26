@@ -9,6 +9,9 @@ namespace SeriPortOdevi
 {
     public partial class MainForm : Form
     {
+        private readonly StringBuilder receiveLine = new StringBuilder();
+        private bool discardLine;
+
         public MainForm()
         {
             InitializeComponent();
@@ -56,6 +59,8 @@ namespace SeriPortOdevi
                 {
                     serialPort.PortName = (string)portList.SelectedItem;
                     serialPort.Open();
+                    receiveLine.Length = 0;
+                    discardLine = false;
                     statusLabel.Text = serialPort.PortName + " bağlandı · 9600 baud";
                 }
             }
@@ -77,10 +82,59 @@ namespace SeriPortOdevi
         private void UpdateConnectionControls()
         {
             bool connected = serialPort.IsOpen;
+            receiveTimer.Enabled = connected;
+            if (!connected)
+                temperatureLabel.Text = "LM35 Sıcaklığı: —";
             connectButton.Text = connected ? "Bağlantıyı kes" : "Bağlan";
             connectButton.Enabled = connected || portList.Items.Count > 0;
             portList.Enabled = refreshButton.Enabled = !connected;
             sendMessageButton.Enabled = sendTimeButton.Enabled = connected;
+        }
+
+        private void ReceiveTimerTick(object sender, EventArgs e)
+        {
+            try
+            {
+                foreach (char character in serialPort.ReadExisting())
+                {
+                    if (character == '\n')
+                    {
+                        if (!discardLine)
+                            ShowTemperature(receiveLine.ToString().TrimEnd('\r'));
+                        receiveLine.Length = 0;
+                        discardLine = false;
+                    }
+                    else if (!discardLine)
+                    {
+                        if (receiveLine.Length < 32)
+                            receiveLine.Append(character);
+                        else
+                            discardLine = true;
+                    }
+                }
+            }
+            catch (IOException)
+            {
+                receiveTimer.Stop();
+                temperatureLabel.Text = "LM35 Sıcaklığı: bağlantı kesildi";
+                statusLabel.Text = "Seri port okunamadı. COM bağlantısını kapatıp yeniden aç.";
+            }
+            catch (InvalidOperationException)
+            {
+                UpdateConnectionControls();
+            }
+        }
+
+        private void ShowTemperature(string line)
+        {
+            decimal temperature;
+            if (line.StartsWith("T:", StringComparison.Ordinal) &&
+                decimal.TryParse(line.Substring(2), NumberStyles.AllowDecimalPoint,
+                                 CultureInfo.InvariantCulture, out temperature))
+            {
+                temperatureLabel.Text = "LM35 Sıcaklığı: " +
+                    temperature.ToString("0.0", CultureInfo.CurrentCulture) + " °C";
+            }
         }
 
         private void UseNowClick(object sender, EventArgs e)

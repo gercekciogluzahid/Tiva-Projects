@@ -34,4 +34,4 @@ Dördüncü projeye LM35 sıcaklık sensörü eklenmiştir. Üst satırda saat v
 2. `pc/SeriPortOdevi.sln` dosyasını SharpDevelop ile aç ve F5 ile çalıştır.
 3. Kartın COM portunu seçip **Bağlan** düğmesine bas, ardından mesaj ya da saat gönder.
 
-Sıcaklık LCD'de görünür, bilgisayar uygulamasında gösterilmez.
+COM bağlantısı açılınca SharpDevelop formundaki **LM35 Sıcaklığı** alanı karttan gelen ölçümle saniyede bir güncellenir. Aynı ölçüm LCD'nin üst satırında görünür.

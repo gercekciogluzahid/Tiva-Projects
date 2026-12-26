@@ -18,6 +18,8 @@
         private System.Windows.Forms.DateTimePicker timePicker;
         private System.Windows.Forms.Button nowButton;
         private System.Windows.Forms.Button sendTimeButton;
+        private System.Windows.Forms.Label temperatureLabel;
+        private System.Windows.Forms.Timer receiveTimer;
         private System.Windows.Forms.Label statusLabel;
 
         protected override void Dispose(bool disposing)
@@ -45,6 +47,8 @@
             this.timePicker = new System.Windows.Forms.DateTimePicker();
             this.nowButton = new System.Windows.Forms.Button();
             this.sendTimeButton = new System.Windows.Forms.Button();
+            this.temperatureLabel = new System.Windows.Forms.Label();
+            this.receiveTimer = new System.Windows.Forms.Timer(this.components);
             this.statusLabel = new System.Windows.Forms.Label();
             this.connectionGroup.SuspendLayout();
             this.messageGroup.SuspendLayout();
@@ -154,10 +158,20 @@
             this.sendTimeButton.Enabled = false;
             this.sendTimeButton.Click += new System.EventHandler(this.SendTimeClick);
 
-            this.statusLabel.Location = new System.Drawing.Point(16, 294);
+            this.temperatureLabel.Location = new System.Drawing.Point(16, 294);
+            this.temperatureLabel.Name = "temperatureLabel";
+            this.temperatureLabel.Size = new System.Drawing.Size(512, 32);
+            this.temperatureLabel.TabIndex = 3;
+            this.temperatureLabel.Text = "LM35 Sıcaklığı: —";
+            this.temperatureLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+
+            this.receiveTimer.Interval = 100;
+            this.receiveTimer.Tick += new System.EventHandler(this.ReceiveTimerTick);
+
+            this.statusLabel.Location = new System.Drawing.Point(16, 332);
             this.statusLabel.Name = "statusLabel";
             this.statusLabel.Size = new System.Drawing.Size(512, 54);
-            this.statusLabel.TabIndex = 3;
+            this.statusLabel.TabIndex = 4;
             this.statusLabel.Text = "COM portunu seçip bağlan.";
             this.statusLabel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.statusLabel.Padding = new System.Windows.Forms.Padding(8);
@@ -177,10 +191,11 @@
             this.timeGroup.Controls.Add(this.timePicker);
             this.timeGroup.Controls.Add(this.nowButton);
             this.timeGroup.Controls.Add(this.sendTimeButton);
+            this.Controls.Add(this.temperatureLabel);
             this.Controls.Add(this.statusLabel);
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(544, 364);
+            this.ClientSize = new System.Drawing.Size(544, 402);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.Name = "MainForm";
